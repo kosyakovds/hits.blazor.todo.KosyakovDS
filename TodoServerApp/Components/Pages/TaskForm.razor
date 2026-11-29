@@ -43,17 +43,16 @@
     protected override async Task OnInitializedAsync()
     {
         await base.OnInitializedAsync();
-        if (TaskItem == null)
+
+        if (Id != 0 && TaskItem.Id == 0)
         {
-            TaskItem = new();
-            if (Id != 0)
-            {
-                var src = await data.GetTaskAsync(Id);
-                TaskItem.Id = src.Id;
-                TaskItem.Title = src.Title;
-                TaskItem.Description = src.Description;
-                TaskItem.FinishDate = src.FinishDate;
-            }
+            var src = await data.GetTaskAsync(Id);
+
+            TaskItem.Id = src.Id;
+            TaskItem.Title = src.Title;
+            TaskItem.Description = src.Description;
+            TaskItem.CreatedDate = src.CreatedDate;
+            TaskItem.FinishDate = src.FinishDate;
         }
     }
 

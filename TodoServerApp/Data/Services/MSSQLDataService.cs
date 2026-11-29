@@ -18,7 +18,7 @@ namespace TodoServerApp.Data.Services
             return await context.TaskItems.FirstAsync(x => x.Id == id);
         }
 
-        public async Task<IEnumerable<TaskItem>> GetTaskItemsAsync()
+        public async Task<IEnumerable<TaskItem>> GetAllAsync()
         {
             return await context.TaskItems.ToArrayAsync();
         }
